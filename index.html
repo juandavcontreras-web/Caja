@@ -149,7 +149,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .freq .none{padding:16px 5px 6px}.none a{display:block;margin-top:7px}
 .freq .card{display:grid;grid-template-columns:22px 1fr;gap:3px 6px;background:var(--tray);min-height:62px;padding:8px;align-items:center}
 .freq .cn{font-size:12px;align-self:center}
-.freq .cp{font-size:12px;grid-column:2}
+.freq .price-line{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 4px}
+.freq .cp{font-size:12px}
 .freq .pic{width:22px;height:22px}
 .freq .pic svg{width:16px;height:16px}
 .qrh .sum{font-size:11px;color:var(--mut)}.sum b{color:var(--ink)}
@@ -173,6 +174,11 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .card .cn{font-size:var(--sz);line-height:1.28;font-weight:650}
 .card .cp{margin-top:auto;font-size:13px;font-weight:800;white-space:normal}
 .card .cp.none{color:var(--mut);font-weight:550;font-size:12px}
+.card .sold{font-size:10px;line-height:1.2;font-weight:550;color:var(--mut);text-align:right;margin-left:auto}
+.grid .pc{display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto 1fr auto;column-gap:4px}
+.grid .price-line{display:contents}
+.grid .sold{grid-area:1/2;align-self:center}
+.grid .cn,.grid .cp{grid-column:1/-1}
 .pic{color:var(--cc);display:inline-grid;place-items:center;width:26px;height:26px;background:color-mix(in srgb,var(--cc) 11%,transparent);border-radius:7px;flex:none}
 .card.add{justify-content:center;align-items:center;color:var(--mut);background:none;border:1px dashed var(--edge);text-align:center}
 .plus{font-size:22px;font-weight:400}
@@ -1781,8 +1787,12 @@ const dLab=d=>{const[y,m,dd]=d.split('-').map(Number);return d===ymd()?'Hoy':new
 function cardHTML(p,i){
   const [id,,color]=catOf(p.cat);
   const price=p.precio>0?fmt(p.precio):'Sin precio';
+  const units=Number(p.vendidas)||0;
+  const sold=units.toLocaleString('es-CO')+(units===1?' vendida':' vendidas');
   return `<button type="button" class="card pc" data-pid="${esc(p.id)}" style="--cc:${color};--delay:${Math.min(i,12)*10}ms">
-    <span class="pic">${svgI(id,20)}</span><span class="cn">${esc(p.nombre)}</span><span class="cp${p.precio>0?'':' none'}">${price}</span></button>`;
+    <span class="pic">${svgI(id,20)}</span><span class="cn">${esc(p.nombre)}</span>
+    <span class="price-line"><span class="cp${p.precio>0?'':' none'}">${price}</span>
+      <small class="sold" title="Unidades vendidas acumuladas en Caja">${sold}</small></span></button>`;
 }
 
 /* Comparación por fechas locales. Para hoy, ambos cortes tienen la misma hora.
