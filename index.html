@@ -161,6 +161,16 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .ql .x{flex:1;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .anul .x,.anul .tt,.anul td:nth-child(2),.ql .anul b,.mv .anul{text-decoration:line-through;color:var(--mut)}
 /* Catálogo */
+/* El nombre y el icono conservan la misma tinta al pasar de la tarjeta al recibo. */
+#v-caja{--copy:#60d7ff;--print:#ff85bd;--photo:#ffda62;--tabloid:#afc7ff;--certificate:#c4a3ff;--service:#ffab72}
+:root[data-theme=light] #v-caja{--copy:#006389;--print:#ac0058;--photo:#815600;--tabloid:#374d83;--certificate:#6538ac;--service:#9c400b}
+#v-caja [data-kind]{--product:var(--ink)}
+#v-caja [data-kind=copias]{--product:var(--copy)}
+#v-caja [data-kind=impresiones]{--product:var(--print)}
+#v-caja [data-kind=fotos]{--product:var(--photo)}
+#v-caja [data-kind=tabloide]{--product:var(--tabloid)}
+#v-caja [data-kind=certificados]{--product:var(--certificate)}
+#v-caja [data-kind=servicios]{--product:var(--service)}
 .srch{display:flex;align-items:center;gap:8px}.srch .field{flex:1}
 .nb span:first-child{font-size:20px;font-weight:500}
 .qchip{display:none;padding:6px 9px;background:var(--y);color:#131417;font-weight:800;border-radius:8px}.qchip.on{display:block}
@@ -175,11 +185,18 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .card .cp{margin-top:auto;font-size:13px;font-weight:800;white-space:normal}
 .card .cp.none{color:var(--mut);font-weight:550;font-size:12px}
 .card .sold{font-size:10px;line-height:1.2;font-weight:550;color:var(--mut);text-align:right;margin-left:auto}
-.grid .pc{display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto 1fr auto;column-gap:4px}
+.grid .pc{display:grid;grid-template-columns:29px 1fr;grid-template-rows:auto 1fr auto;gap:5px 4px;padding:8px}
 .grid .price-line{display:contents}
 .grid .sold{grid-area:1/2;align-self:center}
 .grid .cn,.grid .cp{grid-column:1/-1}
+.grid .pc .cn{color:var(--product);font-size:calc(var(--sz) + 2px);font-weight:800;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}
+.grid .cp{font-size:12.5px;font-weight:600;color:var(--mut);line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:3px}
+.grid .pc.in-ticket{border-color:color-mix(in srgb,var(--product) 57%,var(--card));background:color-mix(in srgb,var(--product) 5%,var(--card))}
+.grid .in-ticket .cp:after{content:"";width:10px;height:5px;border:solid var(--product);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg);margin-right:2px;flex:none}
 .pic{color:var(--cc);display:inline-grid;place-items:center;width:26px;height:26px;background:color-mix(in srgb,var(--cc) 11%,transparent);border-radius:7px;flex:none}
+#v-caja .pic{color:var(--product);background:color-mix(in srgb,var(--product) 10%,var(--card))}
+.grid .pic{width:29px;height:29px}
+.grid .pic svg{width:22px;height:22px}
 .card.add{justify-content:center;align-items:center;color:var(--mut);background:none;border:1px dashed var(--edge);text-align:center}
 .plus{font-size:22px;font-weight:400}
 .card:hover,.card:focus-visible{border-color:var(--cc,var(--cd));background:color-mix(in srgb,var(--cc,var(--cd)) 6%,var(--card))}
@@ -189,18 +206,23 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .tk{gap:10px}.tk>.field{font-size:12px}
 .qprev{padding:12px;font-size:12px;border-color:var(--cd)}
 .qr{display:flex;align-items:center;gap:8px;margin-top:8px}.qr select{flex:1;padding:6px}.qr .new{color:var(--pink)}
-.paper{padding:0 var(--pad)}.rh,.rsum{padding:13px 0}
-.rh{font-size:14px;border-bottom:1px dashed var(--edge)}
-.rh span,.hint{font-size:11px;color:var(--mut)}.rsum{border-top:1px dashed var(--edge);font-weight:700}
-.ln{display:grid;align-items:center;grid-template-columns:minmax(82px,1fr) minmax(75px,1fr) 1fr 22px;gap:6px;padding:12px 0;grid-template-areas:"name name name del" "step unit sub sub" "hint hint hint hint"}
+.paper{padding:0 var(--pad)}.rh,.rsum{padding:12px 0}
+.rh{font-size:16px;letter-spacing:-.02em;border-bottom:1px dashed var(--edge);overflow-wrap:anywhere}
+.rh span,.hint{font-size:11px;color:var(--mut)}
+.rsum{border-top:1px dashed var(--edge);font-size:12px;color:var(--mut);font-weight:600;flex-wrap:wrap}
+.rsum>span:last-child{display:flex;align-items:baseline;gap:7px;margin-left:auto;flex-wrap:wrap}
+#rSub{color:var(--ink);font-size:17px;font-weight:800;letter-spacing:-.025em}
+.ln{display:grid;align-items:center;grid-template-columns:minmax(82px,1fr) minmax(75px,1fr) 1fr 24px;gap:6px;padding:12px 0;grid-template-areas:"name name name del" "step unit sub sub" "hint hint hint hint"}
+.ln.long{grid-template-columns:minmax(102px,1fr) minmax(80px,1fr) 32px;grid-template-areas:"name name del" "step unit unit" "sub sub sub" "hint hint hint"}
 .ln+.ln{border-top:1px solid var(--line)}.ln.new{animation:lineIn .32s ease-out}
-.ln .nm{grid-area:name;overflow-wrap:anywhere}.hint{grid-area:hint;line-height:1.35}
+.ln .nm{grid-area:name;display:flex;align-items:center;gap:7px;overflow-wrap:anywhere;color:var(--product);font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.ln .pic{width:23px;height:23px}.hint{grid-area:hint;line-height:1.35}
 .step,.pu{display:flex;align-items:center;background:var(--tray);border:1px solid var(--line);border-radius:8px}
 .step{grid-area:step}.pu{grid-area:unit;padding:0 6px;color:var(--mut)}
 .step button,.ln .x,.dl,.tg button{color:var(--mut);height:30px;font-size:17px;min-width:24px}
 .step button:hover{color:var(--cd)}.step input,.pu input{height:30px;font-weight:700;text-align:center;font-size:13px}
 .pu.need,.pu.chg{border-color:var(--pink)}.pu.var{border-color:var(--cd)}
-.sb{grid-area:sub;font-size:14px;font-weight:800;text-align:right}
+.sb{grid-area:sub;font-size:16px;font-weight:750;letter-spacing:-.025em;text-align:right}
 .ln .x{grid-area:del;font-size:19px;height:22px}.dl:hover,.ln .x:hover,.tg button:hover{color:var(--bad)}
 .empty{padding:40px 8px;display:grid;gap:7px;justify-items:center}
 .empty svg{color:var(--cd);margin-bottom:4px}.empty b{color:var(--ink);font-size:14px}
@@ -210,6 +232,13 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 #qMode,#tSub{color:var(--mut);font-size:11px;white-space:normal;overflow-wrap:anywhere;margin-right:17px;font-weight:500}
 #qMode:empty,#tSub:empty,.last:empty{display:none}
 .tot{font-size:clamp(29px,11.5cqi,42px);border-bottom:1px dashed var(--edge);padding-bottom:16px}
+/* Importe final de Caja, separado del subtotal y del vuelto. */
+#v-caja .pay{--inset:var(--pad);padding:var(--inset)}
+.charge-summary{margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 0;padding:14px var(--inset) 16px;background:#0a3349;color:#fff}
+.charge-summary .tl{color:#98e5ff;flex-wrap:wrap;gap:6px}
+.charge-summary .tl:after{display:none}
+.charge-summary #tSub{order:1;flex-basis:100%;color:#d6ebf6;font-size:12px;margin:0}
+#tot{display:block;font-size:clamp(20px,min(16cqi,calc(145cqi / var(--chars,3))),56px);letter-spacing:-.035em;line-height:1.12;padding:0;margin-top:5px;border:0}
 .kl{display:block;font-size:12px;color:var(--mut);font-weight:650;margin:0 0 6px}
 .kf{width:100%;background:var(--tray);font-size:15px}.kf input{font-weight:700;text-align:right}
 .seg.s2{width:120px;flex-wrap:nowrap}
@@ -233,7 +262,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px
 .last{text-align:center}.last button{margin-left:8px}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}.calc input{text-align:left;font-size:13px}.calc .row{margin-top:6px}
 #calcR{font-weight:700}.calc .ghost{flex:auto;margin-left:auto}
-.mbar,#jumpPay,#moreBtn{display:none}
+.mbar,#backCatalog,#jumpPay,#moreBtn{display:none}
 #jumpTicket{color:var(--ink);background:var(--soft);font-size:12px;padding:10px}
 /* Panel en vivo e indicadores */
 .lvk{display:inline-flex;gap:6px;align-items:center;letter-spacing:.055em;text-transform:uppercase;color:var(--good);font-size:10px;font-weight:750}
@@ -391,7 +420,11 @@ details.del{margin-top:16px}details.del summary{font-weight:700;margin-bottom:8p
  .side{grid-area:side;display:flex;flex-direction:column;gap:var(--space);max-height:100%;overflow:auto;min-height:0}
  .tk,.side .pay{overflow:visible;max-height:none;flex:none}
  .mbar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;z-index:2;background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:10px}
- .mbar b{margin-right:auto;font-size:17px}.mbar button{background:var(--m);padding:10px 18px;border-radius:8px;color:white}
+ .mbar button{background:var(--m);padding:10px 14px;border-radius:8px;color:white}
+ #jumpReceipt{flex:1;container-type:inline-size;display:grid;align-content:center;justify-items:start;background:none;padding:0;gap:2px;color:var(--cd);text-align:left;font-size:11px}
+ #mTot{font-size:clamp(13px,min(21cqi,calc(148cqi / var(--chars,3))),25px);color:var(--ink);overflow-wrap:anywhere;white-space:normal}
+ .mbar #jumpTicket{background:var(--soft);color:var(--ink);padding:7px 9px;font-size:12px}
+ .mbar button:not(#jumpReceipt){flex:none}
  .hrow,.cols{grid-template-columns:1fr}
  #byM .dn{width:min(40%,176px)}#byM{gap:24px}
  .deb{grid-template-columns:1fr auto auto}.dt{display:none}
@@ -399,19 +432,24 @@ details.del{margin-top:16px}details.del summary{font-weight:700;margin-bottom:8p
 @container (max-width:700px){
  #v-rapida.on,#v-caja.on,.qh{display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:10px}
  .calcbox,.qh,.tk,.cat,.pay{flex:none;max-height:none;overflow:visible;gap:10px}
- .qh{order:3;padding:0}.side{display:contents}.tk{order:-1}
+ .qh{order:3;padding:0}.side,.tk{display:contents}
+ #tTabs{order:-1}
+ #v-caja.on{padding-bottom:0}
+ #backCatalog{display:block;min-height:42px;flex:none;color:var(--cd);font-size:12px}
+ .rh{padding:4px 0}
+ .rh #rhTime{display:none}
+ .cat>.tip,#v-caja .field kbd{display:none}
+ #v-caja .pay{--inset:min(13px,var(--pad))}
  .paper .empty{padding:12px 4px}.empty svg{display:none}
  .cat .grid{flex:none;max-height:50dvh}
  .cat .chips{flex-wrap:nowrap;overflow:auto;padding:1px;scrollbar-width:none}.cat .chip{flex:none}
- .mbar{position:sticky;bottom:0;order:4;margin:0 -10px -10px;border-radius:0;padding:8px 12px}
+ .mbar{position:sticky;bottom:0;order:4;margin:0 -10px;border-radius:0;padding:8px 12px}
  .ht{font-size:10px}
  .freq{max-height:183px;overflow:auto}
  .tk .calc{padding:8px 12px}
  .calc .kl{display:none}.calc:not(:focus-within) .row{display:none}.calc:has(input:not(:placeholder-shown)) .row{display:flex}
  .side>.calc{order:3}
- .mbar #jumpTicket{background:var(--soft);color:var(--ink);padding:7px 9px;font-size:12px}
  #jumpPay{display:block;background:var(--m);color:#fff;border-radius:9px;min-height:44px}
- .mbar>span{display:none}
  .hstats{grid-template-columns:1fr 1fr;gap:7px}
  .hrings{grid-template-columns:1fr}.page{padding:13px}
  .hs,.kpi,.hcard,.panel,.pay,.quick-items,.live,.machine,.qrec{padding:min(13px,var(--pad))}
@@ -480,12 +518,15 @@ details.del{margin-top:16px}details.del summary{font-weight:700;margin-bottom:8p
 @media(max-width:350px){.tabs a,#moreBtn{font-size:9px}.account{font-size:12px}.anew{font-size:11px;padding:0 5px}}
 @media(prefers-reduced-motion:reduce){#moreMenu{animation:none}}
 
+@media(max-width:780px){body:has(#v-caja.on) .toasts{bottom:145px}}
 body:has(.ov) .toasts{top:12px;bottom:auto}
 body:has(.ov) .toast button{display:none}
 
 @container (max-width:300px){
  .ln{grid-template-columns:minmax(97px,1fr) minmax(56px,1fr) 32px;grid-template-areas:"name name del" "step unit unit" "sub sub sub" "hint hint hint"}
  .paper{padding-inline:9px}
+ .mbar{padding:7px;gap:5px}
+ .mbar #jumpTicket,.mbar #mGo{padding-inline:7px;font-size:12px}
 }
 
 
@@ -606,15 +647,17 @@ body:has(.ov) .toast button{display:none}
     <label class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><input id="qe" placeholder="Ej. 20 copias B/N, 3 fotos 4x6" autocomplete="off" aria-label="Escribir la venta en texto"><kbd>F3</kbd></label>
     <div class="qprev" id="qprev" hidden></div>
     <div class="paper">
-      <div class="rh"><b id="rhName">Cuenta actual</b><span id="rhTime" class="num"></span></div>
+      <div class="rh"><b id="rhName">Cuenta actual</b><span id="rhTime" class="num"></span><button type="button" id="backCatalog">Productos ↑</button></div>
       <div id="lines"></div>
-      <div class="rsum"><span id="nItems">0 artículos</span><span class="num" id="rSub">$ 0</span></div>
+      <div class="rsum"><span id="nItems">0 artículos</span><span>Subtotal <span class="num" id="rSub">$ 0</span></span></div>
     </div>
     <div class="calc"><span class="kl">Cuenta suelta</span><div class="kf"><input id="calc" placeholder="Ej: 3*1500+200" autocomplete="off" aria-label="Cuenta suelta"><kbd>F9</kbd></div><div class="row"><span class="num" id="calcR">= $ 0</span><button class="ghost sm" id="calcAdd">Agregar a la cuenta</button></div></div>
   </div>
   <div class="pay">
-    <div class="tl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6m-6 4h6"/></svg><span>Total a cobrar</span><span class="num" id="tSub"></span></div>
-    <output class="tot big num" id="tot">$ 0</output>
+    <div class="charge-summary">
+      <div class="tl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6m-6 4h6"/></svg><span id="chargeLabel">Total a cobrar</span><span class="num" id="tSub"></span></div>
+      <output class="tot big num" id="tot" aria-labelledby="chargeLabel">$ 0</output>
+    </div>
     <div><span class="kl">Descuento</span><div class="row"><div class="kf"><input id="dto" inputmode="decimal" placeholder="0" aria-label="Descuento"></div><div class="seg s2" id="dtoT"><button data-v="$" aria-pressed="true">$</button><button data-v="%" aria-pressed="false">%</button></div></div></div>
     <div><span class="kl">Forma de pago</span><div class="seg" id="met"><button data-v="Efectivo" aria-pressed="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h.1M19 12h.1"/></svg>Efectivo</button><button data-v="Nequi" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9.5 14V8l5 6V8M11 18h2"/></svg>Nequi</button><button data-v="Daviplata" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 8v6h1.5a3 3 0 0 0 0-6zM11 18h2"/></svg>Daviplata</button><button data-v="Transferencia" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5H2Zm2 13h16M6 11v7m6-7v7m6-7v7"/></svg>Transf.</button></div><button class="split" id="mixOn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6L5 8V3m-3 3 3-3 3 3m4 9 7-7V3m-3 3 3-3 3 3"/></svg>Dividir pago</button><div class="mix" id="mixBox" hidden><div class="mixh"><span class="kl" style="margin:0">Pago dividido</span><button class="lnk" id="mixOff" type="button">Quitar</button></div><div class="mixr"><span>Efectivo</span><div class="kf"><span>$</span><input id="mixEf" inputmode="numeric" aria-label="Parte en efectivo"></div></div><div class="mixr"><select id="mixM" aria-label="Otra forma de pago"><option value="Nequi">Nequi</option><option value="Daviplata">Daviplata</option><option value="Transferencia">Transferencia</option></select><div class="kf"><span>$</span><input id="mixV" inputmode="numeric" placeholder="0" aria-label="Parte por otra forma de pago"></div></div></div></div>
     <div id="cashBox"><span class="kl">Paga con</span><div class="kf"><span>$</span><input id="rec" inputmode="numeric" placeholder="Exacto" aria-label="Paga con"></div><div class="bills" id="bills"></div></div>
@@ -624,7 +667,7 @@ body:has(.ov) .toast button{display:none}
     <p class="last" id="last"></p>
 
   </div>
-  <div class="mbar"><span>Total</span><b class="big num" id="mTot">$ 0</b><button id="jumpTicket">Ver pago</button><button id="mGo">Cobrar</button></div>
+  <div class="mbar"><button id="jumpReceipt" type="button"><span>Ver cuenta</span><b class="big num" id="mTot">$ 0</b></button><button id="jumpTicket">Ver pago</button><button id="mGo">Cobrar</button></div>
   </div>
 </section>
 <section class="view" id="v-historial"><div class="page">
@@ -949,8 +992,17 @@ function renderCat(){
   else if(cat!=='todas')list=list.filter(p=>p.cat===cat);
   gridList=list;
   $('#grid').innerHTML=list.length||!terms.length?list.map(cardHTML).join('')+(terms.length?'':'<button class="card add" data-new><span class="plus">+</span><span class="cn">Nuevo producto</span></button>'):`<div class="nores">No encontré “${esc(sp.text)}”. <button class="lnk" data-new>Crear ese producto</button></div>`;
+  markTicketProducts();
 }
-/* cardHTML: ver diseño más abajo */
+function markTicketProducts(){
+  const active=new Set(T.lines.map(l=>l.p));
+  for(const card of $$('#grid [data-pid]')){
+    const present=active.has(card.dataset.pid);
+    card.classList.toggle('in-ticket',present);
+    if(present)card.setAttribute('aria-description','En la cuenta actual');
+    else card.removeAttribute('aria-description');
+  }
+}
 function updateQ(){$('#qchip').classList.toggle('on',!!pendQ);$('#qv').textContent=pendQ}
 $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderCat()}};
 $('#grid').onclick=e=>{
@@ -976,9 +1028,21 @@ function clearTicket(withUndo){if(withUndo)snap();else T.undo=[];T.lines=[];T.dt
 function hintFor(l){const p=l.p&&S.P.get(l.p);if(!p)return l.sub?'Cuenta: '+l.sub:'Valor suelto';if(p.variable){const v=varStats(p);return v?'Precio variable · promedio '+fmt(v.avg)+(v.n>1?' (entre '+fmt(v.min)+' y '+fmt(v.max)+')':''):'Precio variable: escribe cuánto cobras'}if(!(p.precio>0))return l.u>0?'Precio nuevo: lo aprendo al cobrar':'Escribe el precio: lo aprendo al cobrar';const sug=priceFor(p,l.q);if(l.u!==sug)return'Precio guardado: '+fmt(sug);const t=tierFor(p,l.q);return t?'Precio por cantidad (desde '+t.min+')':CTXT[confL(p)]}
 function puCls(l){const p=l.p&&S.P.get(l.p);if(!(l.u>0))return'need';if(p&&p.variable)return'var';if(p&&p.precio>0&&l.u!==priceFor(p,l.q))return'chg';return''}
 const uVal=u=>u?Number(u).toLocaleString('es-CO'):'';
-function lineHTML(l,isNew){return`<div class="ln${isNew?' new':''}" data-k="${esc(l.k)}"><b class="nm">${esc(l.n)}</b><small class="hint">${esc(hintFor(l))}</small><div class="step"><button data-a="dec" aria-label="Menos">−</button><input data-a="q" class="num" inputmode="numeric" value="${l.q}" aria-label="Cantidad de ${esc(l.n)}"><button data-a="inc" aria-label="Más">+</button></div><label class="pu ${puCls(l)}"><span>$</span><input data-a="u" class="num" inputmode="numeric" value="${uVal(l.u)}" placeholder="Precio" aria-label="Precio unitario de ${esc(l.n)}"></label><span class="sb num">${fmt(l.q*l.u)}</span><button class="x" data-a="rm" aria-label="Quitar ${esc(l.n)}">×</button></div>`}
+const needsRoom=l=>l.u>=10000||l.q>=1000||l.q*l.u>=1000000;
+function lineHTML(l,isNew){
+  const kind=catOf(l.p&&S.P.get(l.p)?.cat)[0];
+  return `<div class="ln${needsRoom(l)?' long':''}${isNew?' new':''}" data-k="${esc(l.k)}"><b class="nm" data-kind="${kind}"><span class="pic">${svgI(productIcon(kind,l.n),17)}</span>${esc(l.n)}</b><small class="hint">${esc(hintFor(l))}</small><div class="step"><button data-a="dec" aria-label="Menos">−</button><input data-a="q" class="num" inputmode="numeric" value="${l.q}" aria-label="Cantidad de ${esc(l.n)}"><button data-a="inc" aria-label="Más">+</button></div><label class="pu ${puCls(l)}"><span>$</span><input data-a="u" class="num" inputmode="numeric" value="${uVal(l.u)}" placeholder="Precio" aria-label="Precio unitario de ${esc(l.n)}"></label><span class="sb num">${fmt(l.q*l.u)}</span><button class="x" data-a="rm" aria-label="Quitar ${esc(l.n)}">×</button></div>`
+}
 const emptyReceipt=()=>`<div class="empty">${svgI('receipt',29)}<b>Recibo vacío</b><span>Elige un producto o escribe la venta con <kbd>F3</kbd>.</span></div>`;
-function renderTicket(newK){$('#lines').innerHTML=T.lines.length?T.lines.map(l=>lineHTML(l,l.k===newK)).join(''):emptyReceipt();updateTotals();renderTTabs();saveDraft()}
+function renderTicket(newK){
+  $('#lines').innerHTML=T.lines.length?T.lines.map(l=>lineHTML(l,l.k===newK)).join(''):emptyReceipt();
+  markTicketProducts();updateTotals();renderTTabs();saveDraft();
+  // En escritorio, mantener a la vista la fila que acaba de añadirse.
+  const ticket=$('#v-caja .tk');
+  if(newK&&ticket.scrollHeight>ticket.clientHeight){
+    $('#lines .new')?.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+}
 /* cuentas en espera (caja) */
 const TA={list:[{id:uid('a'),name:''}],cur:0};
 const accLabel=(a,i)=>a.name||'Cuenta '+(i+1);
@@ -995,14 +1059,14 @@ function renderTTabs(){
 function tClose(i){const a=i===TA.cur?{lines:T.lines}:TA.list[i],lb=accLabel(TA.list[i],i),v=tTot(a);const doit=()=>{tSave();TA.list.splice(i,1);if(!TA.list.length)TA.list.push({id:uid('a'),name:''});let n=TA.cur;if(i<n)n--;else if(i===n)n=Math.max(0,n-1);tLoad(Math.min(n,TA.list.length-1))};if((a.lines||[]).length)confirmBox('Cerrar cuenta',`“${lb}” tiene ${v?fmt(v)+' ':'productos '}sin cobrar. ¿La borro?`,'Borrar cuenta',doit,true);else doit()}
 function renameAcc(cur,done){const el=modal(`<h2>Nombre de la cuenta</h2><p class="mut">Para reconocer al cliente mientras espera.</p><form id="rnF"><label class="fl">Nombre<input id="rnN" value="${esc(cur||'')}" placeholder="Ej: Señora de las fotos"></label><div class="mact"><button type="button" class="btn" data-close>Cancelar</button><button class="btn pri">Guardar</button></div></form>`);$('#rnF',el).onsubmit=e=>{e.preventDefault();const v=$('#rnN').value.trim();closeModal();done(v)}}
 $('#tTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new!==undefined)tNew();else if(b.dataset.sw)tSwitch(+b.dataset.sw);else if(b.dataset.rn)renameAcc(TA.list[+b.dataset.rn].name,v=>{TA.list[+b.dataset.rn].name=v;renderTTabs();saveDraft()});else if(b.dataset.cl)tClose(+b.dataset.cl)});
-function refreshLine(row,l){row.querySelector('.sb').textContent=fmt(l.q*l.u);row.querySelector('.hint').textContent=hintFor(l);row.querySelector('.pu').className='pu '+puCls(l)}
+function refreshLine(row,l){row.classList.toggle('long',needsRoom(l));row.querySelector('.sb').textContent=fmt(l.q*l.u);row.querySelector('.hint').textContent=hintFor(l);row.querySelector('.pu').className='pu '+puCls(l)}
 function saveDraft(){try{tSave();localStorage.setItem(DK,JSON.stringify({v:2,cur:TA.cur,list:TA.list.map(a=>({id:a.id,name:a.name||'',lines:a.lines||[],dto:a.dto,metodo:a.metodo,recibido:a.recibido||0,mix:a.mix}))}))}catch(e){}}
 $('#lines').addEventListener('focusin',()=>{editSnap=false});
 $('#lines').addEventListener('input',e=>{
   const i=e.target,row=i.closest('.ln');if(!row)return;const l=T.lines.find(x=>x.k===row.dataset.k);if(!l)return;const p=l.p&&S.P.get(l.p);
   if(i.dataset.a==='q'){const n=parseInt(i.value.replace(/\D/g,''),10);if(!(n>0))return;if(!editSnap){snap();editSnap=true}l.q=n;if(p&&!l.m&&!p.variable){l.u=priceFor(p,n);row.querySelector('[data-a=u]').value=uVal(l.u)}}
   else if(i.dataset.a==='u'){if(!editSnap){snap();editSnap=true}l.u=toNum(i.value);l.m=!p||l.u!==priceFor(p,l.q)}
-  refreshLine(row,l);updateTotals();saveDraft();
+  refreshLine(row,l);updateTotals();renderTTabs();saveDraft();
 });
 $('#lines').addEventListener('change',e=>{const i=e.target,row=i.closest('.ln');if(!row)return;const l=T.lines.find(x=>x.k===row.dataset.k);if(!l)return;if(i.dataset.a==='u')i.value=uVal(l.u);if(i.dataset.a==='q')i.value=l.q});
 $('#lines').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}});
@@ -1619,6 +1683,7 @@ function motion(el,frames,ms=145){
 }
 function amount(el,v){
   const value=fmt(v);
+  if(el.id==='tot'||el.id==='mTot')el.style.setProperty('--chars',value.length);
   if(el.textContent===value)return;
   el.textContent=value;
   motion(el,[{transform:'translateY(2px)',opacity:.72},{transform:'none',opacity:1}],110);
@@ -1719,6 +1784,8 @@ document.addEventListener('keydown',e=>{
   }
 },true);
 $('#jumpPay').onclick=()=>$('#v-rapida .pay').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+$('#backCatalog').onclick=()=>$('#v-caja').scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
+$('#jumpReceipt').onclick=()=>$('#v-caja .paper').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
 $('#jumpTicket').onclick=()=>$('#v-caja .pay').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
 
 
@@ -1782,15 +1849,44 @@ const milF=v=>v>=1e6?(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+'
 function niceTop(v){if(!(v>0))return 1000;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p}
 const dLab=d=>{const[y,m,dd]=d.split('-').map(Number);return d===ymd()?'Hoy':new Date(y,m-1,dd).toLocaleDateString('es-CO',{weekday:'short'}).replace('.','')+' '+dd};
 
-/* tarjetas del catálogo */
+/* Los iconos dependen del tipo de producto, no de la posición ni del precio. */
+Object.assign(ICO,{
+  colorPrint:'<path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v8H6z" fill="var(--card)"/><path d="M9 17v2" stroke="#00b6ec"/><path d="M12 17v2" stroke="#ec007e"/><path d="M15 17v2" stroke="#ffbf00"/>',
+  oficio:'<rect x="7" y="3" width="12" height="18" rx="2"/><path d="M4 6v12m6-11h6m-6 4h6m-6 4h4"/>',
+  doble:'<path d="M3 8h17l-4-4m5 12H4l4 4"/>',
+  color:'<circle cx="8" cy="9" r="5" fill="#00b6ec" stroke="none"/><circle cx="16" cy="9" r="5" fill="#ec007e" stroke="none"/><circle cx="12" cy="16" r="5" fill="#ffcf22" stroke="none"/>',
+  documento:'<rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 16q4-5 8 0m2-7h4m-4 4h3"/>',
+  escaneo:'<path d="m4 4 16 7M3 14h18v6H3zM7 17h.1"/>',
+  anillado:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m3-14v18"/>',
+  plastificado:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v12H8z"/>'
+});
+function productIcon(kind,name){
+  const label=deacc(String(name).toLowerCase());
+  if(kind==='copias'){
+    if(label.includes('doble'))return 'doble';
+    if(label.includes('oficio'))return 'oficio';
+    if(label.includes('color'))return 'color';
+  }
+  if(kind==='impresiones'){
+    if(label.includes('fotograf'))return 'fotos';
+    if(label.includes('color'))return 'colorPrint';
+  }
+  if(kind==='fotos'&&label.includes('documento'))return 'documento';
+  if(kind==='servicios'){
+    if(label.includes('escan'))return 'escaneo';
+    if(label.includes('anill'))return 'anillado';
+    if(label.includes('plastif'))return label.includes('carne')?'documento':'plastificado';
+  }
+  return kind;
+}
 
 function cardHTML(p,i){
   const [id,,color]=catOf(p.cat);
   const price=p.precio>0?fmt(p.precio):'Sin precio';
   const units=Number(p.vendidas)||0;
   const sold=units.toLocaleString('es-CO')+(units===1?' vendida':' vendidas');
-  return `<button type="button" class="card pc" data-pid="${esc(p.id)}" style="--cc:${color};--delay:${Math.min(i,12)*10}ms">
-    <span class="pic">${svgI(id,20)}</span><span class="cn">${esc(p.nombre)}</span>
+  return `<button type="button" class="card pc" data-kind="${id}" data-pid="${esc(p.id)}" style="--cc:${color};--delay:${Math.min(i,12)*10}ms">
+    <span class="pic">${svgI(productIcon(id,p.nombre),20)}</span><span class="cn">${esc(p.nombre)}</span>
     <span class="price-line"><span class="cp${p.precio>0?'':' none'}">${price}</span>
       <small class="sold" title="Unidades vendidas acumuladas en Caja">${sold}</small></span></button>`;
 }
